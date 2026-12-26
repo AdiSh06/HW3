@@ -96,13 +96,13 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-	  double[] result = new double[coefficients.length];
+		double[] result = new double[coefficients.length];
 
-      for (int i = 0; i < coefficients.length; i++) {
-        result[i] = coefficients[i] * a;
-    }
+		for (int i = 0; i < coefficients.length; i++) {
+			result[i] = coefficients[i] * a;
+		}
 
-      return new Polynomial(result);
+		return new Polynomial(result);
 	}
 
 	/*
@@ -111,11 +111,11 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		double result = 0.0;
 
-      for (int i = coefficients.length - 1; i >= 0; i--) {
-        result = result * x + coefficients[i];
-    }
+		for (int i = coefficients.length - 1; i >= 0; i--) {
+			result = result * x + coefficients[i];
+		}
 
-      return result;
+		return result;
 	}
 
 	/*
@@ -128,18 +128,18 @@ public class Polynomial {
 	public Polynomial getFirstDerivation() {
 		int degree = getDegree();
 
-     if (degree == 0) {
-        return new Polynomial();
-     }
+		if (degree == 0) {
+			return new Polynomial();
+		}
 
-      double[] result = new double[degree];
+		double[] result = new double[degree];
 
-     for (int i = 1; i <= degree; i++) {
-        result[i - 1] = i * coefficients[i];
-     }
+		for (int i = 1; i <= degree; i++) {
+			result[i - 1] = i * coefficients[i];
+		}
 
-     return new Polynomial(result);
-		
+		return new Polynomial(result);
+
 	}
 
 	/*
@@ -148,7 +148,9 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDerivative = getFirstDerivation();
+		Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+
+		return firstDerivative.computePolynomial(x) == 0.0 && secondDerivative.computePolynomial(x) != 0.0;
 	}
 }
