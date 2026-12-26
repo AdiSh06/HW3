@@ -29,12 +29,12 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		    for (int i = coefficients.length - 1; i > 0; i--) {
-        if (coefficients[i] != 0.0) {
-            return i;
-        }
-    }
-    return 0;
+		for (int i = coefficients.length - 1; i > 0; i--) {
+			if (coefficients[i] != 0.0) {
+				return i;
+			}
+		}
+		return 0;
 	}
 
 	/*
@@ -44,10 +44,10 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		   if (n >= coefficients.length) {
-        return 0.0;
-    }
-    return coefficients[n];
+		if (n >= coefficients.length) {
+			return 0.0;
+		}
+		return coefficients[n];
 	}
 
 	/*
@@ -57,21 +57,21 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		 if (n >= coefficients.length) {
-        if (c == 0.0) {
-            return;
-        }
+		if (n >= coefficients.length) {
+			if (c == 0.0) {
+				return;
+			}
 
-        double[] newCoefficients = new double[n + 1];
+			double[] newCoefficients = new double[n + 1];
 
-        for (int i = 0; i < coefficients.length; i++) {
-            newCoefficients[i] = coefficients[i];
-        }
+			for (int i = 0; i < coefficients.length; i++) {
+				newCoefficients[i] = coefficients[i];
+			}
 
-        coefficients = newCoefficients;
-    }
+			coefficients = newCoefficients;
+		}
 
-    coefficients[n] = c;
+		coefficients[n] = c;
 	}
 
 	/*
@@ -80,8 +80,14 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxDegree = Math.max(this.getDegree(), polynomial.getDegree());
+		double[] result = new double[maxDegree + 1];
+
+		for (int i = 0; i <= maxDegree; i++) {
+			result[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+
+		return new Polynomial(result);
 	}
 
 	/*
@@ -90,8 +96,13 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+	  double[] result = new double[coefficients.length];
+
+      for (int i = 0; i < coefficients.length; i++) {
+        result[i] = coefficients[i] * a;
+    }
+
+      return new Polynomial(result);
 	}
 
 	/*
